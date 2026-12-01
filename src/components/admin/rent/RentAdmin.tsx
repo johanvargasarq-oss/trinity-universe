@@ -9,18 +9,16 @@ import { currency } from "./shared";
 import ReservasTab from "./ReservasTab";
 import CalendarioTab from "./CalendarioTab";
 import TriniHouseTab from "./TriniHouseTab";
-import ApartamentosTab from "./ApartamentosTab";
 import ClientesTab from "./ClientesTab";
 import DisponibilidadTab from "./DisponibilidadTab";
 import EstadisticasTab from "./EstadisticasTab";
 
-type Tab = "reservas" | "calendario" | "trini-house" | "apartamentos" | "clientes" | "disponibilidad" | "historial" | "estadisticas";
+type Tab = "reservas" | "calendario" | "trini-house" | "clientes" | "disponibilidad" | "historial" | "estadisticas";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "reservas", label: "Reservas" },
   { id: "calendario", label: "Calendario" },
   { id: "trini-house", label: "Trini House" },
-  { id: "apartamentos", label: "Apartamentos" },
   { id: "clientes", label: "Clientes" },
   { id: "disponibilidad", label: "Disponibilidad" },
   { id: "historial", label: "Historial" },
@@ -45,7 +43,7 @@ export default function RentAdmin() {
         setProperties(p.properties);
         setReservations(r.reservations);
       })
-      .catch(() => setError("No se pudo cargar Beach Rental."));
+      .catch(() => setError("No se pudo cargar Trini House."));
   }
 
   useEffect(load, []);
@@ -72,7 +70,7 @@ export default function RentAdmin() {
       <div className="px-5 sm:px-8 py-8">
         <p className="text-white/60 text-sm mb-4">Todavía no hay propiedades cargadas.</p>
         <button onClick={sembrarPropiedades} disabled={seeding} className="rounded-full bg-white text-black px-6 py-2.5 text-sm font-medium disabled:opacity-60">
-          {seeding ? "Sembrando…" : "Sembrar Trini House + 16 apartamentos"}
+          {seeding ? "Sembrando…" : "Sembrar Trini House"}
         </button>
       </div>
     );
@@ -88,8 +86,8 @@ export default function RentAdmin() {
 
   return (
     <div className="px-5 sm:px-8 py-8 max-w-7xl">
-      <h1 className="font-display text-2xl text-white mb-1">🏖️ Trini Beach Rental</h1>
-      <p className="text-white/40 text-sm mb-8">Trini House + 16 apartamentos — reservas, precios y disponibilidad</p>
+      <h1 className="font-display text-2xl text-white mb-1">🏡 Trini House</h1>
+      <p className="text-white/40 text-sm mb-8">Trini House — reservas, precios y disponibilidad</p>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
         <StatCard label="Pendientes" value={String(pendientes.length)} accent="#fbbf24" />
@@ -119,9 +117,6 @@ export default function RentAdmin() {
       {tab === "calendario" && <CalendarioTab properties={properties} reservations={reservations} />}
       {tab === "trini-house" && (
         <TriniHouseTab property={properties.find((p) => p.id === "trini-house")} onSaved={updatePropertyInPlace} />
-      )}
-      {tab === "apartamentos" && (
-        <ApartamentosTab properties={properties} reservations={reservations} onPropertyUpdated={updatePropertyInPlace} />
       )}
       {tab === "clientes" && <ClientesTab reservations={reservations} properties={properties} />}
       {tab === "disponibilidad" && <DisponibilidadTab properties={properties} onPropertyUpdated={updatePropertyInPlace} />}

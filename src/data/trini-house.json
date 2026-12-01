@@ -1,0 +1,126 @@
+{
+  "_fuente": "Fotos y video reales de la casa enviados por el cliente (dic 2026). Sin precios, ubicación ni número de habitaciones confirmados todavía: no inventarlos.",
+  "video": {
+    "src": "/media/rent/house/recorrido.mp4",
+    "poster": "/media/rent/house/recorrido-poster.webp"
+  },
+  "destacados": [
+    {
+      "titulo": "Piscina con tobogán",
+      "texto": "Tobogán desde la casa del árbol, luces de colores y fuente.",
+      "imagen": "/media/rent/house/piscina-aerea.webp"
+    },
+    {
+      "titulo": "Zona de juegos",
+      "texto": "Billar, air hockey y espacio para el parche.",
+      "imagen": "/media/rent/house/billar.webp"
+    },
+    {
+      "titulo": "Cocina y BBQ",
+      "texto": "Cocina abierta con parrilla y horno para cocinar en grupo.",
+      "imagen": "/media/rent/house/cocina-bbq.webp"
+    },
+    {
+      "titulo": "Kioscos y jardín",
+      "texto": "Kioscos de madera entre palmeras, junto a la piscina.",
+      "imagen": "/media/rent/house/kioscos-palmeras.webp"
+    },
+    {
+      "titulo": "Casa del árbol",
+      "texto": "Un balcón de madera para ver todo desde arriba.",
+      "imagen": "/media/rent/house/casa-arbol.webp"
+    },
+    {
+      "titulo": "Espacios amplios",
+      "texto": "Sala, comedor y cocina integrados para todo el grupo.",
+      "imagen": "/media/rent/house/sala.webp"
+    }
+  ],
+  "galeria": [
+    {
+      "src": "/media/rent/house/letrero-tobogan.webp",
+      "alt": "Letrero Trini House con el tobogán de noche",
+      "categoria": "Exteriores"
+    },
+    {
+      "src": "/media/rent/house/sala-comedor.webp",
+      "alt": "Sala y comedor",
+      "categoria": "Interiores"
+    },
+    {
+      "src": "/media/rent/house/terraza-letrero.webp",
+      "alt": "Terraza con asoleadoras frente al letrero",
+      "categoria": "Exteriores"
+    },
+    {
+      "src": "/media/rent/house/billar.webp",
+      "alt": "Mesa de billar en la zona de juegos",
+      "categoria": "Diversión"
+    },
+    {
+      "src": "/media/rent/house/piscina-kioscos.webp",
+      "alt": "Piscina con kioscos y palmeras",
+      "categoria": "Exteriores"
+    },
+    {
+      "src": "/media/rent/house/cocina.webp",
+      "alt": "Cocina con isla",
+      "categoria": "Interiores"
+    },
+    {
+      "src": "/media/rent/house/piscina-aerea.webp",
+      "alt": "Vista aérea de la piscina y el tobogán",
+      "categoria": "Exteriores"
+    },
+    {
+      "src": "/media/rent/house/air-hockey.webp",
+      "alt": "Mesa de air hockey",
+      "categoria": "Diversión"
+    },
+    {
+      "src": "/media/rent/house/sala.webp",
+      "alt": "Sala principal",
+      "categoria": "Interiores"
+    },
+    {
+      "src": "/media/rent/house/piscina-letrero.webp",
+      "alt": "Piscina con el letrero de neón",
+      "categoria": "Exteriores"
+    },
+    {
+      "src": "/media/rent/house/terraza-piscina.webp",
+      "alt": "Terraza junto a la piscina",
+      "categoria": "Exteriores"
+    },
+    {
+      "src": "/media/rent/house/cocina-bbq.webp",
+      "alt": "Cocina exterior con parrilla y horno",
+      "categoria": "Interiores"
+    },
+    {
+      "src": "/media/rent/house/kioscos-palmeras.webp",
+      "alt": "Kioscos entre palmeras",
+      "categoria": "Exteriores"
+    },
+    {
+      "src": "/media/rent/house/corredor.webp",
+      "alt": "Corredor con sala de estar",
+      "categoria": "Interiores"
+    },
+    {
+      "src": "/media/rent/house/piscina-noche.webp",
+      "alt": "Piscina de noche",
+      "categoria": "Exteriores"
+    },
+    {
+      "src": "/media/rent/house/casa-arbol.webp",
+      "alt": "Balcón de la casa del árbol",
+      "categoria": "Diversión"
+    },
+    {
+      "src": "/media/rent/house/piscina-panoramica.webp",
+      "alt": "Panorámica de la piscina con el letrero",
+      "categoria": "Exteriores"
+    }
+  ]
+}

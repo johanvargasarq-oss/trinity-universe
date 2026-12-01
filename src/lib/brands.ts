@@ -153,9 +153,17 @@ export const worlds: Record<WorldId, WorldConfig> = {
     },
     media: {
       heroImage: "/media/slush/hero.webp",
+      heroImageMobile: "/media/slush/hero-mobile.webp",
       cardImage: "/media/slush/hero.webp",
     },
     contact: {
+      addresses: [
+        { label: "El Prado", line: "Calle 35 #33-25" },
+        { label: "Cabecera", line: "Carrera 34 #48-53" },
+        { label: "Cañaveral", line: "Carrera 26B #31A-24" },
+      ],
+      // TEMPORAL: numero de Johan mientras el cliente confirma el WhatsApp oficial de TriniSlush.
+      whatsapp: "573154212713",
       instagram: { handle: "@trinislush", url: "https://instagram.com/trinislush" },
     },
     cta: { label: "Síguenos" },
@@ -205,12 +213,12 @@ export const worlds: Record<WorldId, WorldConfig> = {
   rent: {
     id: "rent",
     slug: "/rent",
-    name: "Trini Beach Rental",
-    shortName: "Beach Rental",
+    name: "Trini House",
+    shortName: "Trini House",
     emoji: "🏖️",
-    tagline: "Tu playa te espera",
+    tagline: "La casa del universo Trinity",
     description:
-      "Trini House y 16 apartamentos frente al mar en Santa Marta. Elige tu alojamiento, consulta disponibilidad real y reserva con el mismo estándar premium del universo Trinity.",
+      "Casa completa para tu grupo: piscina con tobogán, zona de juegos, kioscos entre palmeras, cocina con BBQ y espacios amplios para compartir. Reserva por WhatsApp.",
     theme: {
       bg: "#04191c",
       bgAlt: "#07272b",
@@ -221,9 +229,9 @@ export const worlds: Record<WorldId, WorldConfig> = {
       border: "rgba(45, 212, 191, 0.2)",
     },
     media: {
-      heroVideo: "/media/rent/hero.mp4",
-      heroImage: "/media/rent/hero.png",
-      cardImage: "/media/rent/hero.png",
+      heroVideo: "/media/rent/house/recorrido.mp4",
+      heroImage: "/media/rent/house/letrero-tobogan.webp",
+      cardImage: "/media/rent/house/letrero-tobogan.webp",
     },
     contact: {
       whatsapp: "573150526068",

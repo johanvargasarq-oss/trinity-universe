@@ -1,7 +1,7 @@
 import type { CartLine } from "./createCartStore";
 import type { FriesCartItem } from "./fries-cart";
 import type { ArepaCartItem } from "./arepas-cart";
-import type { SlushCartItem } from "./slush-cart";
+import { slushLineLabel, type SlushCartItem } from "./slush-cart";
 import type { LicoresCartItem } from "./licores-cart";
 import type { VapersCartItem } from "./vapers-cart";
 import type { DeliveryType } from "./delivery";
@@ -124,7 +124,7 @@ export function buildSlushOrderMessage(
   deliveryAddress: string
 ): string {
   const items = lines
-    .map((l) => `• ${l.quantity}x ${l.item.flavorName} (${l.item.sizeOz} oz) — ${currency.format(l.unitPrice * l.quantity)}`)
+    .map((l) => `• ${l.quantity}x ${slushLineLabel(l.item)} — ${currency.format(l.unitPrice * l.quantity)}`)
     .join("\n");
 
   return (

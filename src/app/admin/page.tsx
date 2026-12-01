@@ -109,7 +109,7 @@ function DashboardBody() {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-              <h2 className="text-white font-medium mb-4">🏖️ Trini Beach Rental</h2>
+              <h2 className="text-white font-medium mb-4">🏡 Trini House</h2>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div className="text-center">
                   <div className="text-2xl font-display text-white">{data.rentReservasPendientes}</div>

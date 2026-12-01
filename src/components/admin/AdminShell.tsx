@@ -13,7 +13,7 @@ const NAV = [
   { href: "/admin/slush", label: "TriniSlush", emoji: "🥤" },
   { href: "/admin/licores", label: "Trini Licores", emoji: "🥃" },
   { href: "/admin/vapers", label: "Trini Vapers", emoji: "💨" },
-  { href: "/admin/rent", label: "Beach Rental", emoji: "🏖️" },
+  { href: "/admin/rent", label: "Trini House", emoji: "🏡" },
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {

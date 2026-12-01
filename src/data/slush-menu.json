@@ -1,23 +1,62 @@
 {
+  "_fuente": "Menú oficial TriniSlush NOV 2026 (PDF enviado por el cliente). Sabores enviados por el cliente por chat.",
   "vasosColeccionables": {
-    "_nota": "Precios reales, tomados de la foto oficial enviada por el cliente.",
-    "descripcion": "Compra tu vaso coleccionable Trinity una vez y recárgalo cada vez que quieras a precio especial.",
+    "afiche": "/media/slush/menu/afiche-vasos.webp",
+    "descripcion": "Llévalo a casa, vuelves y recargas. Promo válida en nuestras 3 sedes.",
     "opciones": [
-      { "id": "vaso-clasico", "nombre": "Vaso Clásico", "precioCompra": 28000, "precioRecarga": 12000, "imagen": "/media/slush/hero.webp" },
-      { "id": "vaso-xl", "nombre": "Vaso XL", "precioCompra": 38000, "precioRecarga": 17000, "imagen": "/media/slush/hero.webp" }
+      { "id": "vaso-1l", "nombre": "TriniSlush 1L", "detalle": "1 litro", "precioCompra": 38000, "precioRecarga": 20000 },
+      { "id": "minislush", "nombre": "MiniSlush", "detalle": "19 oz", "precioCompra": 28000, "precioRecarga": 15000 }
     ]
   },
   "sabores": {
-    "_temporal": true,
-    "_nota": "DATOS DE EJEMPLO. El cliente todavía no ha confirmado el menú oficial de sabores/tamaños — esto es un placeholder inspirado en referencias generales de granizados/slush, sin copiar ninguna marca. Reemplazar con la carta real de TriniSlush cuando esté disponible.",
     "lista": [
-      "Fresa", "Maracuyá", "Blue Raspberry", "Limón", "Mango", "Cereza", "Piña Colada", "Frutos Tropicales"
+      "Miami", "Fresaboom", "Aloha Kola Román", "Manguito", "Maracupiña", "Lulo", "Tussi", "Smirnoff de Tamarindo", "Maracumango"
     ],
     "tamanos": [
-      { "onzas": 12, "precio": 8000 },
-      { "onzas": 16, "precio": 10000 },
-      { "onzas": 22, "precio": 13000 },
-      { "onzas": 32, "precio": 17000 }
+      { "onzas": 8, "precio": 10000, "imagen": "/media/slush/menu/cup-8.webp" },
+      { "onzas": 12, "precio": 14000, "imagen": "/media/slush/menu/cup-12.webp" },
+      { "onzas": 16, "precio": 17000, "imagen": "/media/slush/menu/cup-16.webp" },
+      { "onzas": 20, "precio": 20000, "imagen": "/media/slush/menu/cup-20.webp" },
+      { "onzas": 24, "precio": 23000, "imagen": "/media/slush/menu/cup-24.webp" },
+      { "onzas": 32, "precio": 30000, "imagen": "/media/slush/menu/cup-32.webp" }
+    ]
+  },
+  "extras": {
+    "aviso": "Prohibida la venta y consumo de alcohol a menores de edad. Todos los productos deben ser cancelados al momento de la compra.",
+    "categorias": [
+      {
+        "nombre": "Licores",
+        "productos": [
+          { "id": "buchanans", "nombre": "Buchanan's", "precio": 220000, "imagen": "/media/slush/menu/buchanans.webp" },
+          { "id": "antioqueno-750", "nombre": "Antioqueño 750 ml", "precio": 80000, "imagen": "/media/slush/menu/antioqueno-750.webp" },
+          { "id": "antioqueno-375", "nombre": "Antioqueño 375 ml", "precio": 50000, "imagen": "/media/slush/menu/antioqueno-375.webp" },
+          { "id": "amarillo-375", "nombre": "Amarillo 375 ml", "precio": 80000, "imagen": "/media/slush/menu/amarillo-375.webp" },
+          { "id": "smirnoff-pimienta-750", "nombre": "Smirnoff Tamarindo Pimienta 750 ml", "precio": 100000, "imagen": "/media/slush/menu/smirnoff-tamarindo.webp" },
+          { "id": "smirnoff-pimienta-350", "nombre": "Smirnoff Tamarindo Pimienta 350 ml", "precio": 60000, "imagen": "/media/slush/menu/smirnoff-tamarindo.webp" },
+          { "id": "smirnoff-pimienta-260", "nombre": "Smirnoff Tamarindo Pimienta 260 ml", "precio": 18000, "imagen": "/media/slush/menu/smirnoff-tamarindo.webp" },
+          { "id": "smirnoff-lulo-750", "nombre": "Smirnoff Lulo 750 ml", "precio": 100000, "imagen": "/media/slush/menu/smirnoff-tamarindo.webp" },
+          { "id": "shot", "nombre": "Shot", "precio": 10000, "imagen": "/media/slush/menu/shot.webp" }
+        ]
+      },
+      {
+        "nombre": "Cervezas y latas",
+        "productos": [
+          { "id": "four-loko-sandia", "nombre": "Four Loko Sandía", "precio": 7000, "imagen": "/media/slush/menu/four-loko.webp" },
+          { "id": "four-loko-morado", "nombre": "Four Loko Morado", "precio": 7000, "imagen": "/media/slush/menu/four-loko.webp" },
+          { "id": "redds", "nombre": "Redd's", "precio": 6000, "imagen": "/media/slush/menu/redds.webp" },
+          { "id": "coronita", "nombre": "Coronita", "precio": 7000, "imagen": "/media/slush/menu/coronita.webp" }
+        ]
+      },
+      {
+        "nombre": "Bebidas y snacks",
+        "productos": [
+          { "id": "agua-pool", "nombre": "Agua Pool 600 ml", "precio": 3000, "imagen": "/media/slush/menu/agua-pool.webp" },
+          { "id": "gatorade", "nombre": "Gatorade", "precio": 5000, "imagen": "/media/slush/menu/gatorade.webp" },
+          { "id": "electrolite", "nombre": "Electrolit", "precio": 10000, "imagen": "/media/slush/menu/electrolite.webp" },
+          { "id": "papa-chip-platano", "nombre": "Papa chip - Plátano", "precio": 3000, "imagen": "/media/slush/menu/papa-chip-platano.webp" },
+          { "id": "gomas", "nombre": "Gomas", "precio": 3000, "imagen": "/media/slush/menu/gomas.webp" }
+        ]
+      }
     ]
   }
 }

@@ -3,8 +3,6 @@ import { liveWorlds } from "@/lib/brands";
 
 const RENT_PROPERTY_SLUGS = [
   "/rent/trini-house",
-  "/rent/apartamentos",
-  ...Array.from({ length: 16 }, (_, i) => `/rent/apartamentos/apt-${String(i + 1).padStart(2, "0")}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
