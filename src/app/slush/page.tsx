@@ -9,6 +9,9 @@ import slushMenu from "@/data/slush-menu.json";
 import WorldNav from "@/components/world/WorldNav";
 import WorldHero from "@/components/world/WorldHero";
 import WorldContactBlock from "@/components/world/WorldContactBlock";
+import WorldFAQ from "@/components/world/WorldFAQ";
+import { buildFaqJsonLd } from "@/lib/metadata";
+import { slushFaqs } from "@/data/faqs";
 import WorldMap from "@/components/world/WorldMap";
 import CartFloatingButton from "@/components/cart/CartFloatingButton";
 import CartDrawer from "@/components/cart/CartDrawer";
@@ -398,6 +401,14 @@ export default function SlushPage() {
 
       <WorldMap world={world} />
       <WorldContactBlock world={world} />
+      <WorldFAQ world={world} items={slushFaqs} title="Preguntas frecuentes" subtitle="Todo lo que necesitas saber antes de pedir tu TriniSlush." />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(slushFaqs)) }}
+      />
+      {/* Espacio para que la barra fija de "agregar" no tape la última pregunta */}
+      <div className="h-28 bg-world-bg-alt" aria-hidden="true" />
 
       <CartFloatingButton world={world} count={cartCount(cart.lines)} onClick={cart.open} />
       <CartDrawer

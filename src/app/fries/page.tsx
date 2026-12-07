@@ -9,6 +9,9 @@ import WorldHero from "@/components/world/WorldHero";
 import MenuCatalog, { type MenuProduct, type MenuProductVariant } from "@/components/menu/MenuCatalog";
 import WorldMap from "@/components/world/WorldMap";
 import WorldContactBlock from "@/components/world/WorldContactBlock";
+import WorldFAQ from "@/components/world/WorldFAQ";
+import { buildFaqJsonLd } from "@/lib/metadata";
+import { friesFaqs } from "@/data/faqs";
 import CartFloatingButton from "@/components/cart/CartFloatingButton";
 import CartDrawer from "@/components/cart/CartDrawer";
 import { useFriesCart } from "@/lib/cart/fries-cart";
@@ -80,6 +83,12 @@ export default function FriesPage() {
       <MenuCatalog world={world} categorias={friesMenu.categorias} onAddToCart={handleAddToCart} />
       <WorldMap world={world} />
       <WorldContactBlock world={world} />
+      <WorldFAQ world={world} items={friesFaqs} title="Preguntas frecuentes" subtitle="Todo lo que necesitas saber antes de pedir en TriniFries." />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(friesFaqs)) }}
+      />
 
       <CartFloatingButton world={world} count={cartCount(cart.lines)} onClick={cart.open} />
       <CartDrawer

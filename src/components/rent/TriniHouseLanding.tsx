@@ -8,6 +8,9 @@ import { useRevealWorld } from "@/hooks/useRevealWorld";
 import house from "@/data/trini-house.json";
 import WorldNav from "@/components/world/WorldNav";
 import WorldContactBlock from "@/components/world/WorldContactBlock";
+import WorldFAQ from "@/components/world/WorldFAQ";
+import { buildFaqJsonLd } from "@/lib/metadata";
+import { rentFaqs } from "@/data/faqs";
 
 const world = worlds.rent;
 const CATEGORIES = ["Todo", "Exteriores", "Interiores", "Diversión"] as const;
@@ -125,6 +128,12 @@ export default function TriniHouseLanding() {
 
       <ReservationForm />
       <WorldContactBlock world={world} />
+      <WorldFAQ world={world} items={rentFaqs} title="Preguntas frecuentes" subtitle="Todo lo que necesitas saber antes de reservar Trini House." />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(rentFaqs)) }}
+      />
 
       <Lightbox photos={photos} index={lightbox} onChange={setLightbox} />
     </>
