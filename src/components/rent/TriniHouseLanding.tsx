@@ -69,8 +69,10 @@ export default function TriniHouseLanding() {
         </div>
       </section>
 
+      <VideoTour />
+
       {/* Galeria */}
-      <section id="galeria" className="relative py-24 px-5 sm:px-10 bg-world-bg-alt scroll-mt-10">
+      <section id="galeria" className="relative py-24 px-5 sm:px-10 bg-world-bg scroll-mt-10">
         <div className="max-w-6xl mx-auto">
           <SectionTitle eyebrow="Galería" title="Conoce cada rincón" />
           <div className="flex flex-wrap justify-center gap-2 mb-10">
@@ -140,22 +142,91 @@ function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
   );
 }
 
-/**
- * Celular: el video vertical ocupa toda la pantalla detras del texto.
- * Escritorio: texto a la izquierda y el video en un marco 9:16 a la derecha,
- * sobre una foto de la casa desenfocada (un solo <video>, se reacomoda con CSS).
- */
+/** Portada: foto de la piscina de noche con el letrero, a pantalla completa. */
 function Hero() {
   return (
-    <section className="relative min-h-[100svh] overflow-hidden bg-world-bg">
-      <div className="absolute inset-0 hidden lg:block">
-        <Image src="/media/rent/house/terraza-letrero.webp" alt="" fill priority sizes="100vw" className="object-cover scale-110 blur-xl opacity-40" />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${world.theme.bg} 20%, ${world.theme.bg}aa 60%, ${world.theme.bg}66 100%)` }} />
-      </div>
+    <section className="relative min-h-[100svh] overflow-hidden bg-world-bg flex items-end">
+      <Image
+        src="/media/rent/house/portada.webp"
+        alt="Piscina de Trini House de noche con el letrero de neón"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[50%_45%]"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ background: `linear-gradient(0deg, ${world.theme.bg} 4%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.1) 75%, rgba(0,0,0,0.35) 100%)` }}
+      />
+      {/* En pantallas anchas el texto queda a la izquierda: oscurecer ese lado para que se lea. */}
+      <div
+        className="absolute inset-0 hidden sm:block"
+        style={{ background: `linear-gradient(90deg, ${world.theme.bg}e6 0%, ${world.theme.bg}99 30%, transparent 60%)` }}
+      />
 
-      <div className="relative max-w-6xl mx-auto min-h-[100svh] grid lg:grid-cols-2 lg:gap-16 items-center lg:px-10">
-        <div
-          className="absolute inset-0 lg:relative lg:inset-auto lg:order-2 lg:justify-self-center lg:h-[80svh] lg:aspect-[9/16] lg:rounded-[2rem] lg:border overflow-hidden"
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 pb-16 sm:pb-20"
+      >
+        <div className="uppercase tracking-[0.3em] text-xs mb-4" style={{ color: world.theme.accent }}>
+          Universo Trinity
+        </div>
+        <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-world-text leading-[0.95] mb-5">Trini House</h1>
+        <p className="text-world-text/85 text-base sm:text-lg max-w-md mb-8 leading-relaxed">
+          Piscina con tobogán, zona de juegos, kioscos entre palmeras y espacios amplios para compartir con tu
+          gente. Una casa completa solo para tu grupo.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="#reservar"
+            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 font-medium"
+            style={{ background: world.theme.accent, color: "#0a0a0a" }}
+          >
+            Reservar
+          </a>
+          <a
+            href="#recorrido"
+            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 font-medium border text-world-text backdrop-blur-sm bg-black/20"
+            style={{ borderColor: world.theme.border }}
+          >
+            Ver el recorrido
+          </a>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+/** Video vertical del recorrido, junto a un texto corto. Arranca solo (sin audio). */
+function VideoTour() {
+  return (
+    <section id="recorrido" className="relative py-24 px-5 sm:px-10 bg-world-bg-alt scroll-mt-10 overflow-hidden">
+      <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div className="text-center lg:text-left order-2 lg:order-1">
+          <div className="uppercase tracking-[0.25em] text-xs mb-3" style={{ color: world.theme.accent }}>
+            Recorrido
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl text-world-text mb-4">Vívela antes de llegar</h2>
+          <p className="text-world-text-muted leading-relaxed max-w-md mx-auto lg:mx-0 mb-8">
+            Dale un vistazo a la casa: la piscina con el tobogán, la zona de juegos, la sala y cada espacio
+            pensado para pasarla bien con tu grupo.
+          </p>
+          <a
+            href="#reservar"
+            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 font-medium"
+            style={{ background: world.theme.accent, color: "#0a0a0a" }}
+          >
+            Quiero reservar
+          </a>
+        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="order-1 lg:order-2 relative mx-auto w-full max-w-[340px] aspect-[9/16] rounded-[2rem] overflow-hidden border"
           style={{ borderColor: world.theme.border, boxShadow: `0 0 80px ${world.theme.accentSoft}` }}
         >
           <video
@@ -166,44 +237,8 @@ function Hero() {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
           />
-          <div
-            className="absolute inset-0 lg:hidden"
-            style={{ background: `linear-gradient(0deg, ${world.theme.bg} 8%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.15) 100%)` }}
-          />
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative z-10 self-end lg:self-center px-5 sm:px-10 lg:px-0 pb-16 lg:pb-0 pt-28"
-        >
-          <div className="uppercase tracking-[0.3em] text-xs mb-4" style={{ color: world.theme.accent }}>
-            Universo Trinity
-          </div>
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-world-text leading-[0.95] mb-5">Trini House</h1>
-          <p className="text-world-text-muted text-base sm:text-lg max-w-md mb-8 leading-relaxed">
-            Piscina con tobogán, zona de juegos, kioscos entre palmeras y espacios amplios para compartir con tu
-            gente. Una casa completa solo para tu grupo.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#reservar"
-              className="inline-flex items-center justify-center rounded-full px-7 py-3.5 font-medium"
-              style={{ background: world.theme.accent, color: "#0a0a0a" }}
-            >
-              Reservar
-            </a>
-            <a
-              href="#galeria"
-              className="inline-flex items-center justify-center rounded-full px-7 py-3.5 font-medium border text-world-text backdrop-blur-sm"
-              style={{ borderColor: world.theme.border }}
-            >
-              Ver la casa
-            </a>
-          </div>
         </motion.div>
       </div>
     </section>
@@ -243,7 +278,7 @@ function ReservationForm() {
   const fieldStyle = { borderColor: world.theme.border, colorScheme: "dark" as const };
 
   return (
-    <section id="reservar" className="relative py-24 px-5 sm:px-10 bg-world-bg scroll-mt-10">
+    <section id="reservar" className="relative py-24 px-5 sm:px-10 bg-world-bg-alt scroll-mt-10">
       <div className="max-w-5xl mx-auto grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16 items-center">
         <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border hidden lg:block" style={{ borderColor: world.theme.border }}>
           <Image src="/media/rent/house/piscina-panoramica.webp" alt="Piscina de Trini House" fill sizes="40vw" className="object-cover" />

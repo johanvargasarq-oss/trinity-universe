@@ -72,7 +72,7 @@ export const worlds: Record<WorldId, WorldConfig> = {
     },
     media: {
       heroImage: "/media/barberia/hero-team.webp",
-      heroImageMobile: "/media/barberia/hero-mobile.webp",
+      heroImageMobile: "/media/barberia/hero-mobile-moto.webp",
       cardImage: "/media/barberia/hero-team.webp",
     },
     contact: {
@@ -152,9 +152,9 @@ export const worlds: Record<WorldId, WorldConfig> = {
       border: "rgba(148, 217, 255, 0.18)",
     },
     media: {
-      heroImage: "/media/slush/hero.webp",
-      heroImageMobile: "/media/slush/hero-mobile.webp",
-      cardImage: "/media/slush/hero.webp",
+      heroImage: "/media/slush/hero-desktop.webp",
+      heroImageMobile: "/media/slush/hero-mobile-moto.webp",
+      cardImage: "/media/slush/hero-desktop.webp",
     },
     contact: {
       addresses: [
@@ -230,8 +230,8 @@ export const worlds: Record<WorldId, WorldConfig> = {
     },
     media: {
       heroVideo: "/media/rent/house/recorrido.mp4",
-      heroImage: "/media/rent/house/letrero-tobogan.webp",
-      cardImage: "/media/rent/house/letrero-tobogan.webp",
+      heroImage: "/media/rent/house/portada.webp",
+      cardImage: "/media/rent/house/portada.webp",
     },
     contact: {
       whatsapp: "573150526068",

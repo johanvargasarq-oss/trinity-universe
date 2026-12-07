@@ -267,7 +267,7 @@ export default function SlushPage() {
       </section>
 
       {/* Licores, latas, bebidas y snacks */}
-      <section className="relative py-24 px-5 sm:px-10 bg-world-bg pb-40">
+      <section className="relative py-24 px-5 sm:px-10 bg-world-bg">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-display text-2xl sm:text-3xl text-world-text mb-2">Acompáñalo</h2>
           <p className="text-world-text-muted mb-10 text-sm">{slushMenu.extras.aviso}</p>
@@ -333,6 +333,58 @@ export default function SlushPage() {
             >
               Agregar · {currency.format(unitPrice * qty)}
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Ambiente: logo, reel de las sedes y fotos reales del local */}
+      <section className="relative py-24 px-5 sm:px-10 bg-world-bg-alt pb-40 overflow-hidden">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="relative mx-auto w-64 sm:w-80 aspect-[3/2]">
+              <Image src={slushMenu.ambiente.logo} alt="TriniSlush" fill sizes="320px" className="object-contain" />
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl text-world-text mt-2">Así se vive TriniSlush</h2>
+            <p className="text-world-text-muted mt-2">Prado · Cañaveral · Cabecera</p>
+          </div>
+
+          <div className="grid lg:grid-cols-[320px_1fr] gap-6 items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6 }}
+              className="relative mx-auto w-full max-w-[320px] aspect-[9/16] rounded-[2rem] overflow-hidden border lg:sticky lg:top-24"
+              style={{ borderColor: world.theme.border, boxShadow: `0 0 70px ${world.theme.accentSoft}` }}
+            >
+              <video
+                className="absolute inset-0 w-full h-full object-cover"
+                src={slushMenu.ambiente.video.src}
+                poster={slushMenu.ambiente.video.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            </motion.div>
+
+            <div className="columns-2 gap-3 sm:gap-4">
+              {slushMenu.ambiente.fotos.map((f, i) => (
+                <motion.div
+                  key={f.src}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
+                  className={`relative mb-3 sm:mb-4 break-inside-avoid rounded-2xl overflow-hidden ${
+                    f.vertical ? "aspect-[2/3]" : "aspect-[5/4]"
+                  }`}
+                >
+                  <Image src={f.src} alt={f.alt} fill sizes="(max-width: 1024px) 50vw, 330px" className="object-cover" />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
