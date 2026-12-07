@@ -24,7 +24,17 @@ export default function WorldContactBlock({ world }: { world: WorldConfig }) {
               {contact.addresses?.map((a) => (
                 <li key={a.label} className="text-world-text-muted">
                   <span className="text-world-text font-medium">{a.label}: </span>
-                  {a.line}
+                  <a
+                    href={
+                      a.mapsUrl ??
+                      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.mapQuery ?? `${a.line}, Bucaramanga, Colombia`)}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {a.line}
+                  </a>
                 </li>
               ))}
               {contact.hours && (

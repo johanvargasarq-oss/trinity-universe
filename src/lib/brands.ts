@@ -19,7 +19,13 @@ export interface WorldMedia {
 }
 
 export interface WorldContact {
-  addresses?: { label: string; line: string; mapsUrl?: string }[];
+  addresses?: {
+    label: string;
+    line: string;
+    mapsUrl?: string;
+    /** Texto exacto para buscar en Google Maps (barrio y ciudad incluidos). Por defecto: line + Bucaramanga. */
+    mapQuery?: string;
+  }[];
   phone?: string;
   hours?: string;
   whatsapp?: string;
@@ -158,9 +164,9 @@ export const worlds: Record<WorldId, WorldConfig> = {
     },
     contact: {
       addresses: [
-        { label: "El Prado", line: "Calle 35 #33-25" },
-        { label: "Cabecera", line: "Carrera 34 #48-53" },
-        { label: "Cañaveral", line: "Carrera 26B #31A-24" },
+        { label: "El Prado", line: "Calle 35 #33-25", mapQuery: "Calle 35 #33-25, Bucaramanga, Santander, Colombia" },
+        { label: "Cabecera", line: "Carrera 34 #48-53", mapQuery: "Carrera 34 #48-53, Cabecera del Llano, Bucaramanga, Santander, Colombia" },
+        { label: "Cañaveral", line: "Carrera 26B #31A-24", mapQuery: "Carrera 26B #31A-24, Floridablanca, Santander, Colombia" },
       ],
       // TEMPORAL: numero de Johan mientras el cliente confirma el WhatsApp oficial de TriniSlush.
       whatsapp: "573154212713",

@@ -9,6 +9,7 @@ import slushMenu from "@/data/slush-menu.json";
 import WorldNav from "@/components/world/WorldNav";
 import WorldHero from "@/components/world/WorldHero";
 import WorldContactBlock from "@/components/world/WorldContactBlock";
+import WorldMap from "@/components/world/WorldMap";
 import CartFloatingButton from "@/components/cart/CartFloatingButton";
 import CartDrawer from "@/components/cart/CartDrawer";
 import { useSlushCart, slushLineLabel, slushSizeText } from "@/lib/cart/slush-cart";
@@ -45,7 +46,11 @@ const sizeOptions = [...cupOptions, ...collectibleOptions];
 export default function SlushPage() {
   useRevealWorld();
   const cart = useSlushCart();
-  const [flavor, setFlavor] = useState<string | null>(null);
+  const [flavors, setFlavors] = useState<string[]>([]);
+  // Mezcla: se pueden elegir varios sabores (o todos) en el mismo vaso.
+  const flavor = flavors.length ? flavors.join(" + ") : null;
+  const toggleFlavor = (s: string) =>
+    setFlavors((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
   const [sizeKey, setSizeKey] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [customerName, setCustomerName] = useState("");
@@ -60,7 +65,7 @@ export default function SlushPage() {
   function handleAdd() {
     if (!flavor || !sizeOption) return;
     cart.addLine({
-      id: `${flavor}__${sizeOption.key}`,
+      id: `${[...flavors].sort().join("+")}__${sizeOption.key}`,
       unitPrice,
       quantity: qty,
       item: sizeOption.sizeOz
@@ -204,20 +209,22 @@ export default function SlushPage() {
         <div className="max-w-4xl mx-auto">
           <h2 className="font-display text-2xl sm:text-3xl text-world-text mb-8">Arma tu granizado</h2>
 
-          <span className="text-xs uppercase tracking-wide text-world-text-muted">1. Elige tu sabor</span>
+          <span className="text-xs uppercase tracking-wide text-world-text-muted">1. Elige tus sabores</span>
+          <p className="text-sm text-world-text-muted mt-1">Puedes mezclar los que quieras, incluso todos.</p>
           <div className="flex flex-wrap gap-2 mt-3 mb-10">
             {slushMenu.sabores.lista.map((s) => (
               <button
                 key={s}
-                onClick={() => setFlavor(s)}
+                onClick={() => toggleFlavor(s)}
+                aria-pressed={flavors.includes(s)}
                 className="rounded-full border px-4 py-2 text-sm transition-colors"
                 style={{
-                  borderColor: flavor === s ? world.theme.accent : world.theme.border,
-                  background: flavor === s ? world.theme.accentSoft : "transparent",
-                  color: flavor === s ? world.theme.accent : "var(--world-text)",
+                  borderColor: flavors.includes(s) ? world.theme.accent : world.theme.border,
+                  background: flavors.includes(s) ? world.theme.accentSoft : "transparent",
+                  color: flavors.includes(s) ? world.theme.accent : "var(--world-text)",
                 }}
               >
-                {flavor === s ? "✓ " : ""}
+                {flavors.includes(s) ? "✓ " : ""}
                 {s}
               </button>
             ))}
@@ -389,6 +396,7 @@ export default function SlushPage() {
         </div>
       </section>
 
+      <WorldMap world={world} />
       <WorldContactBlock world={world} />
 
       <CartFloatingButton world={world} count={cartCount(cart.lines)} onClick={cart.open} />

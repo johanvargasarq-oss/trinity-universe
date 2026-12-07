@@ -13,9 +13,9 @@ export default function WorldMap({ world }: { world: WorldConfig }) {
         <h2 className="font-display text-2xl sm:text-3xl text-world-text mb-10">Ubicaciones</h2>
         <div className="grid sm:grid-cols-2 gap-6">
           {addresses.map((a, i) => {
+            const query = a.mapQuery ?? `${a.line}, Bucaramanga, Colombia`;
             const targetUrl =
-              a.mapsUrl ??
-              `https://www.google.com/maps?q=${encodeURIComponent(a.line + ", Bucaramanga, Colombia")}`;
+              a.mapsUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
             return (
               <motion.div
                 key={a.label}
@@ -29,7 +29,7 @@ export default function WorldMap({ world }: { world: WorldConfig }) {
                 <div className="relative aspect-video">
                   <iframe
                     title={`Mapa ${a.label}`}
-                    src={`https://www.google.com/maps?q=${encodeURIComponent(a.line + ", Bucaramanga, Colombia")}&output=embed`}
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`}
                     className="w-full h-full border-0 pointer-events-none"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -51,6 +51,7 @@ export default function WorldMap({ world }: { world: WorldConfig }) {
                 >
                   <div className="text-world-text font-medium">{a.label}</div>
                   <div className="text-world-text-muted text-sm">{a.line}</div>
+                  <div className="text-sm mt-2" style={{ color: world.theme.accent }}>Cómo llegar →</div>
                 </a>
               </motion.div>
             );
