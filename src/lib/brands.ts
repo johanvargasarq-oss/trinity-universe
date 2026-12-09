@@ -145,9 +145,9 @@ export const worlds: Record<WorldId, WorldConfig> = {
     name: "TriniSlush",
     shortName: "Slush",
     emoji: "🥤",
-    tagline: "Refréscate distinto",
+    tagline: "Los granizados más virales de Bucaramanga",
     description:
-      "Bebidas heladas y refrescantes, hechas para el calor de Bucaramanga. Cristales de hielo, sabores intensos y una sensación que despierta.",
+      "Con una presentación increíble que puedes recargar en varios puntos de la ciudad.",
     theme: {
       bg: "#051423",
       bgAlt: "#08213a",
