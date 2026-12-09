@@ -77,7 +77,7 @@ export const worlds: Record<WorldId, WorldConfig> = {
       border: "rgba(245, 245, 245, 0.14)",
     },
     media: {
-      heroImage: "/media/barberia/hero-team.webp",
+      heroImage: "/media/barberia/hero-desktop-moto.webp",
       heroImageMobile: "/media/barberia/hero-mobile-moto.webp",
       cardImage: "/media/barberia/hero-team.webp",
     },
